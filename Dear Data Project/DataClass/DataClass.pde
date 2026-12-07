@@ -4,16 +4,30 @@ import java.time.temporal.ChronoUnit;
 
 Star[] stars;
 Table table;
-String language;
-float duration;
-String date;
+
+String[] contexts = {"LeetCode Practice", "Dear Data Project", "Hobby Project", "Creative Coding"};
+
+int getIndex(String[] array, String context) {
+  for (int i = 0; i < array.length; i++) {
+    if (array[i].equals(context)) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+float bandHeight;
+
+float margin = 50;
 
 void setup() {
-  size(500, 500);
-  background(250);
+  //randomSeed(5);
+  size(1600, 1000);
+  bandHeight = height/4.0;
+
 
   table = loadTable("DearDataProjectData.csv", "header");
-  stars = new Star[100];
+  stars = new Star[table.getRowCount()];
 
   int i = 0;
 
@@ -28,8 +42,21 @@ void setup() {
   long dateRangeAsDays = ChronoUnit.DAYS.between(parsedMinDate, parsedMaxDate);
 
   for (TableRow row : table.rows()) {
+    String language;
+    float duration;
+    String date;
+    String context;
+    int bandNumber;
+    float bandCenter;
+    float rating;
+
     stars[i] = new Star();
     date = row.getString("DATE");
+    context = row.getString("CONTEXT");
+    rating = row.getFloat("RATING");
+    bandNumber = getIndex(contexts, context);
+    bandCenter = (bandNumber * bandHeight) + bandHeight/2;
+
 
     LocalDate parsedDate = LocalDate.parse(date, formatter);
     long daysFromMin = ChronoUnit.DAYS.between(parsedMinDate, parsedDate);
@@ -38,8 +65,9 @@ void setup() {
     language = row.getString("LANGUAGE");
     duration = row.getFloat("DURATION");
 
-    stars[i].setSize(duration);
-    stars[i].setPosition(width, minMaxNormalisedDate);
+    stars[i].setSize(sqrt(duration));
+    stars[i].setPosition(width, minMaxNormalisedDate, bandCenter, margin);
+    stars[i].setBrightness(rating);
 
     switch(language) {
     case "Java":
@@ -52,13 +80,49 @@ void setup() {
       stars[i].setColor(#FFD43B);
       break;
     case "Typescript":
-      stars[i].setColor(#3178C6);
+      stars[i].setColor(#6366F1);
       break;
     }
-    stars[i].displayStar();
     i++;
   }
 }
 
+void drawBandLabel(String label, float bandY) {
+  fill(150, 160, 190, 160);
+  noStroke();
+  textAlign(LEFT, CENTER);
+  textSize(14);
+  text(label, margin, bandY);
+}
+
+void drawBandBracket(float bandTop, float bandBottom) {
+  float x = 25;
+  float bracketWidth = 8;
+  float padding = 10;
+  stroke(150, 160, 190, 120);
+  strokeWeight(1.5);
+  noFill();
+  beginShape();
+  vertex(x + bracketWidth, bandTop + padding);
+  vertex(x, bandTop + padding);
+  vertex(x, bandBottom - padding);
+  vertex(x + bracketWidth, bandBottom - padding);
+  endShape();
+}
+
 void draw() {
+  background(3, 4, 10);
+  blendMode(ADD);
+  for (int i = 0; i < stars.length; i++) {
+    stars[i].displayStar();
+  }
+  blendMode(BLEND);
+
+  for (int i = 0; i < contexts.length; i++) {
+    float bandTop = i * bandHeight;
+    float bandBottom = bandTop + bandHeight;
+    float bandCenter = bandTop + bandHeight / 2;
+    drawBandBracket(bandTop, bandBottom);
+    drawBandLabel(contexts[i], bandCenter);
+  }
 }

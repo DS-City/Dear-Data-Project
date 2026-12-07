@@ -5,10 +5,25 @@ class Star
   color starColor;
   float starSize;
   PVector starPosition;
+  float brightness;
 
   Star()
   {
     starPosition = new PVector(0, height/2.0);
+  }
+
+  void setBrightness(float rating) {
+    brightness = 0.25 + 0.75 * (rating - 1) / 4.0;
+  }
+
+  void drawGlow() {
+    noStroke();
+    float coreSize = starSize * 15;
+    for (int i = 0; i < 10; i++) {
+      float ringSize = coreSize + i * 2 * brightness;
+      fill(red(starColor), green(starColor), blue(starColor), 25 * brightness);
+      ellipse(starPosition.x, starPosition.y, ringSize, ringSize);
+    }
   }
 
   void setColor(color newColor) {
@@ -19,13 +34,17 @@ class Star
     starSize = size;
   }
 
-  void setPosition(int width, float normalisedDate) {
-    starPosition.x = width * normalisedDate;
+  void setPosition(int width, float normalisedDate, float bandYPos, float margin) {
+    starPosition.x = margin + (width - 2 * margin) * normalisedDate;
+    starPosition.y = bandYPos + random(-60, 60);
   }
 
   void displayStar() {
-    fill(starColor);
+    drawGlow();
+
+    color core = lerpColor(starColor, color(255), 0.4);
+    fill(red(core) * brightness, green(core) * brightness, blue(core) * brightness);
     noStroke();
-    ellipse(starPosition.x, starPosition.y, starSize * 15, starSize * 15);
+    ellipse(starPosition.x, starPosition.y, starSize * 10 * 0.8, starSize * 10 * 0.8);
   }
 }
