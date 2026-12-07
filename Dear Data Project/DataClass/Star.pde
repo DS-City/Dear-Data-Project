@@ -19,9 +19,11 @@ class Star
   void drawGlow() {
     noStroke();
     float coreSize = starSize * 15;
-    for (int i = 0; i < 10; i++) {
-      float ringSize = coreSize + i * 2 * brightness;
-      fill(red(starColor), green(starColor), blue(starColor), 25 * brightness);
+    int layers = 30;
+    for (int i = 0; i < layers; i++) {
+      float ringSize = coreSize + i;
+      float alpha = 12 * brightness * (1 - i / (float) layers);
+      fill(red(starColor), green(starColor), blue(starColor), alpha);
       ellipse(starPosition.x, starPosition.y, ringSize, ringSize);
     }
   }
@@ -41,7 +43,6 @@ class Star
 
   void displayStar() {
     drawGlow();
-
     color core = lerpColor(starColor, color(255), 0.4);
     fill(red(core) * brightness, green(core) * brightness, blue(core) * brightness);
     noStroke();
