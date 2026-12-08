@@ -21,7 +21,7 @@ float bandHeight;
 float margin = 50;
 
 void setup() {
-  //randomSeed(5);
+  randomSeed(5);
   size(1600, 1000);
   bandHeight = height/4.0;
 
@@ -87,6 +87,27 @@ void setup() {
   }
 }
 
+void drawKey() {
+  float x = width - 150;
+  float y = height - margin - 100;
+  textAlign(CENTER, CENTER);
+  fill(#007396);
+  text("Java", x + 60, y + 24 * 0 + 6);
+  rect(x, y + 24 * 0, 14, 14);
+  fill(#D34516);
+  text("Rust", x + 60, y + 24 * 1 + 6);
+  rect(x, y + 24 * 1, 14, 14);
+  fill(#FFD43B);
+  text("Python", x + 60, y + 24 * 2 + 6);
+  rect(x, y + 24 * 2, 14, 14);
+  fill(#6366F1);
+  text("Typescript", x + 60, y + 24 * 3 + 6);
+  rect(x, y + 24 * 3, 14, 14);
+  fill(250);
+  text("Size = Duration", x + 60, y - 24);
+  text("Brightness = enjoyment (1 - 5)", x + 60, y - 24 * 2);
+}
+
 void drawBandLabel(String label, float bandY) {
   fill(150, 160, 190, 160);
   noStroke();
@@ -125,4 +146,5 @@ void draw() {
     drawBandBracket(bandTop, bandBottom);
     drawBandLabel(contexts[i], bandCenter);
   }
+  drawKey();
 }

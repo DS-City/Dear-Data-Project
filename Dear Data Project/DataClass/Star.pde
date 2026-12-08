@@ -6,10 +6,12 @@ class Star
   float starSize;
   PVector starPosition;
   float brightness;
+  float phase;
 
   Star()
   {
     starPosition = new PVector(0, height/2.0);
+    phase = random(TWO_PI);
   }
 
   void setBrightness(float rating) {
@@ -20,9 +22,10 @@ class Star
     noStroke();
     float coreSize = starSize * 15;
     int layers = 30;
+    float pulse = 1.0 + 0.4 * sin(frameCount * 0.24 + phase);
     for (int i = 0; i < layers; i++) {
       float ringSize = coreSize + i;
-      float alpha = 12 * brightness * (1 - i / (float) layers);
+      float alpha = 12 * brightness * pulse * (1 - i / (float) layers);
       fill(red(starColor), green(starColor), blue(starColor), alpha);
       ellipse(starPosition.x, starPosition.y, ringSize, ringSize);
     }
@@ -38,7 +41,7 @@ class Star
 
   void setPosition(int width, float normalisedDate, float bandYPos, float margin) {
     starPosition.x = margin + (width - 2 * margin) * normalisedDate;
-    starPosition.y = bandYPos + random(-60, 60);
+    starPosition.y = bandYPos + random(-50, 50) + random(-50, 50);
   }
 
   void displayStar() {
